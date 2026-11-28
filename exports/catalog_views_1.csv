@@ -1,0 +1,4 @@
+﻿plan_title,monthly_fee,minute_limit,data_mb_limit
+Start,2990,100,10240
+Connect,4990,300,30720
+Max,7990,600,61440

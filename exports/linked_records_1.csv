@@ -1,0 +1,13 @@
+﻿customer_name,msisdn,plan_title,mb_left
+Абонент 01,DEMO-0001,Start,9540
+Абонент 02,DEMO-0002,Start,8840
+Абонент 03,DEMO-0003,Start,8140
+Абонент 04,DEMO-0004,Connect,27920
+Абонент 05,DEMO-0005,Connect,32340
+Абонент 06,DEMO-0006,Connect,26520
+Абонент 07,DEMO-0007,Connect,25820
+Абонент 08,DEMO-0008,Connect,25120
+Абонент 09,DEMO-0009,Connect,24420
+Абонент 10,DEMO-0010,Max,54440
+Абонент 11,DEMO-0011,Max,53740
+Абонент 12,DEMO-0012,Max,53040

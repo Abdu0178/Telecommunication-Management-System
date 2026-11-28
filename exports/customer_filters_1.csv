@@ -1,0 +1,3 @@
+﻿plan_no,plan_title,monthly_fee,minute_limit,data_mb_limit,sms_limit
+2,Connect,4990,300,30720,100
+3,Max,7990,600,61440,200
