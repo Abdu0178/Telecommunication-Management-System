@@ -1,0 +1,13 @@
+BEGIN;
+SELECT register_sim(99,1,'DEMO-0099',99,1,'2026-11-01');
+SELECT switch_plan(99,2,'2026-11-01');
+SELECT debit_usage(99,99,'call',15,'2026-11-10');
+SELECT debit_usage(99,99,'data',1024,'2026-11-10');
+SELECT debit_usage(99,99,'sms',3,'2026-11-10');
+SELECT buy_package(99,99,1,'2026-11-11');
+SELECT issue_bill(99,99);
+SELECT * FROM subscriptions WHERE contract_no=99;
+SELECT * FROM invoices WHERE bill_no=99;
+UPDATE complaints SET state='closed' WHERE ticket_no=2;
+DELETE FROM complaints WHERE ticket_no=2;
+ROLLBACK;
