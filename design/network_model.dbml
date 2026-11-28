@@ -1,0 +1,151 @@
+Table branches {
+  branch_no integer [pk]
+  city varchar(60) [not null]
+  office_name varchar(100) [not null, unique]
+}
+
+Table employees {
+  staff_no integer [pk]
+  branch_no integer [not null]
+  full_name varchar(100) [not null]
+  job_title varchar(60) [not null]
+}
+
+Table subscribers {
+  client_no integer [pk]
+  branch_no integer [not null]
+  customer_name varchar(100) [not null]
+  joined_on date [not null]
+}
+
+Table sim_cards {
+  sim_no integer [pk]
+  client_no integer [not null]
+  msisdn varchar(20) [not null, unique]
+  activated_on date [not null]
+  state varchar(15) [not null]
+}
+
+Table tariffs {
+  plan_no integer [pk]
+  plan_title varchar(60) [not null, unique]
+  monthly_fee numeric(12,2) [not null]
+  minute_limit integer [not null]
+  data_mb_limit integer [not null]
+  sms_limit integer [not null]
+}
+
+Table subscriptions {
+  contract_no integer [pk]
+  sim_no integer [not null, unique]
+  plan_no integer [not null]
+  period_start date [not null]
+  minutes_left integer [not null]
+  mb_left integer [not null]
+  sms_left integer [not null]
+}
+
+Table tariff_history {
+  change_no integer [pk]
+  contract_no integer [not null]
+  previous_plan integer [not null]
+  next_plan integer [not null]
+  changed_on date [not null]
+}
+
+Table calls {
+  call_no integer [pk]
+  contract_no integer [not null]
+  used_on date [not null]
+  minutes_used integer [not null]
+}
+
+Table sms_usage {
+  sms_no integer [pk]
+  contract_no integer [not null]
+  used_on date [not null]
+  messages integer [not null]
+}
+
+Table internet_usage {
+  session_no integer [pk]
+  contract_no integer [not null]
+  used_on date [not null]
+  consumed_mb integer [not null]
+}
+
+Table service_packages {
+  package_no integer [pk]
+  package_title varchar(60) [not null, unique]
+  extra_mb integer [not null]
+  price numeric(12,2) [not null]
+}
+
+Table subscriber_packages {
+  purchase_no integer [pk]
+  contract_no integer [not null]
+  package_no integer [not null]
+  purchased_on date [not null]
+  charged_price numeric(12,2) [not null]
+}
+
+Table invoices {
+  bill_no integer [pk]
+  contract_no integer [not null]
+  billing_month date [not null]
+  total_due numeric(12,2) [not null]
+  indexes {
+    (contract_no, billing_month) [unique]
+  }
+}
+
+Table payments {
+  receipt_no integer [pk]
+  bill_no integer [not null]
+  paid_on date [not null]
+  amount numeric(12,2) [not null]
+  channel varchar(20) [not null]
+}
+
+Table complaints {
+  ticket_no integer [pk]
+  client_no integer [not null]
+  staff_no integer
+  opened_on date [not null]
+  issue_text varchar(200) [not null]
+  state varchar(20) [not null]
+}
+
+Ref: employees.branch_no > branches.branch_no
+
+Ref: subscribers.branch_no > branches.branch_no
+
+Ref: sim_cards.client_no > subscribers.client_no
+
+Ref: subscriptions.sim_no > sim_cards.sim_no
+
+Ref: subscriptions.plan_no > tariffs.plan_no
+
+Ref: tariff_history.contract_no > subscriptions.contract_no
+
+Ref: tariff_history.previous_plan > tariffs.plan_no
+
+Ref: tariff_history.next_plan > tariffs.plan_no
+
+Ref: calls.contract_no > subscriptions.contract_no
+
+Ref: sms_usage.contract_no > subscriptions.contract_no
+
+Ref: internet_usage.contract_no > subscriptions.contract_no
+
+Ref: subscriber_packages.contract_no > subscriptions.contract_no
+
+Ref: subscriber_packages.package_no > service_packages.package_no
+
+Ref: invoices.contract_no > subscriptions.contract_no
+
+Ref: payments.bill_no > invoices.bill_no
+
+Ref: complaints.client_no > subscribers.client_no
+
+Ref: complaints.staff_no > employees.staff_no
